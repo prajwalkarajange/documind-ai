@@ -125,9 +125,9 @@ import { Loader2, RefreshCw } from "lucide-react";
 function AppContent() {
   const { backendStatus, retryConnection } = useAuth();
   const location = useLocation();
-  const isLandingPage = location.pathname === "/";
+  const isPublicPage = location.pathname === "/" || location.pathname === "/login" || location.pathname === "/register";
 
-  if (!isLandingPage && backendStatus !== "awake") {
+  if (!isPublicPage && backendStatus !== "awake") {
     return (
       <div className="flex min-h-screen w-full flex-col items-center justify-center bg-background px-4 text-center">
         <div className="flex max-w-md w-full flex-col items-center justify-center gap-6 rounded-lg border border-border bg-card p-8 shadow-sm">
@@ -180,7 +180,7 @@ function AppContent() {
 
   return (
     <>
-      {isLandingPage && backendStatus !== "awake" && backendStatus !== "checking" && (
+      {isPublicPage && backendStatus !== "awake" && backendStatus !== "checking" && (
         <div className="bg-primary/10 border-b border-primary/20 px-4 py-2 text-center text-xs font-medium text-primary flex items-center justify-center gap-2">
           <Loader2 className="h-3 w-3 animate-spin" />
           <span>Starting AI backend... This may take up to a minute if the server was inactive. Please wait while we connect.</span>
