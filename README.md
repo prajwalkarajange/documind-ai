@@ -33,6 +33,12 @@ Instead of manually searching through lengthy documents, users can simply ask qu
 
 ## 📸 Project Screenshots
 
+### 1. Home Page
+
+The home page introduces DocuMind AI and provides users with an overview of the platform and its AI-powered document interaction capabilities.
+
+![DocuMind AI Home Page](./Scarrenshort%20DA/Home%20page%20DA.png)
+
 ### 1. Dashboard
 
 The dashboard provides users with an overview of their document workspace and quick access to the application's main features.
