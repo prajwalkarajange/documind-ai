@@ -1,134 +1,156 @@
-# 🧠📄 DocuMind AI
+# 🤖 DocuMind AI – Intelligent AI-Powered Document Assistant
 
-### AI-Powered Document Intelligence & Retrieval-Augmented Generation Platform
+**DocuMind AI** is an AI-powered document interaction platform that allows users to upload PDF documents and interact with their content through natural language conversations. It uses Retrieval-Augmented Generation (RAG) to generate context-aware answers based on uploaded documents, making information retrieval faster and easier.
 
-> **Upload. Understand. Ask. Get Context-Aware Answers.**
+Instead of manually searching through lengthy documents, users can simply ask questions and receive relevant, AI-generated answers with document and page-level source citations.
 
-DocuMind AI is a full-stack AI-powered document intelligence platform that enables users to upload documents and interact with them using natural language.
+## 🚀 Key Features
 
-The platform uses a **Retrieval-Augmented Generation (RAG)** architecture to retrieve relevant information from uploaded documents and generate accurate, context-aware answers using **Google Gemini AI**.
+- **AI-Powered Chat:** Ask questions about uploaded documents using natural language.
+- **PDF Document Upload:** Upload and manage PDF documents through an intuitive interface.
+- **Retrieval-Augmented Generation (RAG):** Retrieves relevant document content before generating responses.
+- **Semantic Search:** Uses vector embeddings and similarity search to find contextually relevant information.
+- **Source Citations:** Displays document names and page references to support generated answers.
+- **Intelligent Fallback:** Provides an appropriate response when the requested information is not available in the uploaded documents.
+- **Secure Authentication:** JWT-based authentication with BCrypt password hashing.
+- **Role-Based Access Control:** Supports USER and ADMIN roles.
+- **Admin Dashboard:** Provides administrative functionality and user management.
+- **Conversation Interface:** Offers an interactive chat experience for document-based queries.
 
----
+## 🛠️ Technology Stack
 
-## 🚀 Live Demo
+| Category | Technologies |
+|---|---|
+| Frontend | React 19, TypeScript, Tailwind CSS |
+| Backend | Java 21, Spring Boot |
+| Database | Supabase PostgreSQL |
+| Vector Search | pgvector |
+| AI Integration | Google Gemini API |
+| Authentication | JWT, BCrypt |
+| Document Processing | Apache PDFBox |
+| Storage | Supabase Storage |
+| API Communication | REST APIs |
 
-🌐 **Frontend Application:**  
-https://documind-ai-ten-bay.vercel.app/
+## 📸 Project Screenshots
 
-🔗 **Backend API:**  
-https://documind-ai-5qb5.onrender.com/
+### 1. Dashboard
 
-❤️ **Backend Health Check:**  
-https://documind-ai-5qb5.onrender.com/api/health
+The dashboard provides users with an overview of their document workspace and quick access to the application's main features.
 
-> ⚠️ The backend is hosted on Render and may take a short time to wake up after inactivity.
+![DocuMind AI Dashboard](./Scarrenshort%20DA/Dashboard%20DA.png)
 
----
+### 2. Document Upload
 
-# 📌 About the Project
+Users can upload PDF documents that are processed and prepared for AI-powered document retrieval and interaction.
 
-Traditional AI chatbots often send an entire document directly to an AI model. This approach can be inefficient, expensive, and may provide irrelevant context.
+![Document Upload](./Scarrenshort%20DA/Document%20Upload%20DA.png)
 
-**DocuMind AI solves this problem using Retrieval-Augmented Generation (RAG).**
+### 3. AI Chat Interface
 
-Instead of sending the complete document for every user question, the application:
+The interactive chat interface allows users to ask questions about their uploaded documents and receive context-aware AI responses.
 
-1. Extracts document content.
-2. Splits the content into meaningful chunks.
-3. Generates vector embeddings.
-4. Stores embeddings in PostgreSQL using pgvector.
-5. Performs semantic similarity search.
-6. Retrieves the most relevant document context.
-7. Sends only relevant context to the Gemini AI model.
-8. Generates a context-aware answer.
+![AI Chat Interface](./Scarrenshort%20DA/Chat%20sectio%20DA.png)
 
-This architecture provides a more efficient and intelligent way to interact with documents.
+### 4. AI Response with Source References
 
----
+The application generates answers using relevant document content and provides source references to help users verify the information.
 
-# ✨ Features
+![AI Response](./Scarrenshort%20DA/Response%20DA.png)
 
-- 🔐 Secure User Authentication
-- 👥 User Account Management
-- 📄 Document Upload
-- 🗂️ Document Management
-- 🧠 AI-Powered Document Analysis
-- 💬 Chat with Uploaded Documents
-- 🔍 Semantic Search
-- 📊 Retrieval-Augmented Generation (RAG)
-- 🧩 Intelligent Document Chunking
-- 🧠 Vector Embeddings
-- 🗃️ Vector Similarity Search using pgvector
-- 🔐 Role-Based Access Control
-- 🛡️ Protected Backend APIs
-- ☁️ Cloud File Storage
-- 🚀 Production Deployment
-- 📱 Responsive Modern UI
-- ⚡ Backend Wake-Up Detection
-- 🔄 Retry Connection Handling
+### 5. Intelligent Fallback Mechanism
 
----
+When the uploaded documents do not contain sufficient information to answer a question, the system provides an appropriate fallback response rather than generating unsupported information.
 
-# 🧠 RAG Architecture
+![Fallback Response](./Scarrenshort%20DA/Fall%20Back%20DA.png)
 
-DocuMind AI follows a Retrieval-Augmented Generation pipeline.
+## ⚙️ How It Works
+
+1. **User Authentication:** Users securely log in to the application.
+2. **Document Upload:** Users upload PDF documents through the frontend.
+3. **Document Processing:** Apache PDFBox extracts text from uploaded documents.
+4. **Semantic Chunking:** Extracted content is divided into meaningful chunks.
+5. **Vector Embeddings:** Document chunks are converted into vector representations.
+6. **Vector Storage:** Embeddings and document metadata are stored in Supabase PostgreSQL using pgvector.
+7. **Question Processing:** Users submit questions through the AI chat interface.
+8. **Context Retrieval:** The backend retrieves relevant document chunks using semantic similarity search.
+9. **AI Response Generation:** Google Gemini generates answers using the retrieved document context.
+10. **Source Citation:** Relevant document and page references are included with the generated response.
+11. **Fallback Handling:** If sufficient relevant context is unavailable, the system returns an appropriate fallback response.
+
+## 🏗️ System Architecture
 
 ```text
-                📄 User Uploads Document
-                           │
-                           ▼
-                ┌─────────────────────┐
-                │ Document Processing │
-                └─────────────────────┘
-                           │
-                           ▼
-                ┌─────────────────────┐
-                │  Text Extraction    │
-                └─────────────────────┘
-                           │
-                           ▼
-                ┌─────────────────────┐
-                │   Text Chunking     │
-                └─────────────────────┘
-                           │
-                           ▼
-                ┌─────────────────────┐
-                │ Gemini Embeddings   │
-                └─────────────────────┘
-                           │
-                           ▼
-                ┌─────────────────────┐
-                │ PostgreSQL +        │
-                │ pgvector Storage    │
-                └─────────────────────┘
-                           │
-                           │
-                ───────────┼───────────
-                           │
-                           ▼
-                   ❓ User Question
-                           │
-                           ▼
-                ┌─────────────────────┐
-                │ Query Embedding     │
-                └─────────────────────┘
-                           │
-                           ▼
-                ┌─────────────────────┐
-                │ Vector Similarity   │
-                │ Search              │
-                └─────────────────────┘
-                           │
-                           ▼
-                ┌─────────────────────┐
-                │ Relevant Document   │
-                │ Context             │
-                └─────────────────────┘
-                           │
-                           ▼
-                ┌─────────────────────┐
-                │ Google Gemini AI    │
-                └─────────────────────┘
-                           │
-                           ▼
-                  💬 Context-Aware Answer
+              USER
+                |
+                v
+       React Frontend
+                |
+          REST API Calls
+                |
+                v
+       Spring Boot Backend
+                |
+        +-------+--------+
+        |                |
+        v                v
+  Authentication    PDF Processing
+   JWT + BCrypt      Apache PDFBox
+        |                |
+        |                v
+        |          Semantic Chunking
+        |                |
+        |                v
+        |          Gemini Embeddings
+        |                |
+        |                v
+        |         Supabase PostgreSQL
+        |             + pgvector
+        |                |
+        +-------+--------+
+                |
+          User Question
+                |
+                v
+        Semantic Retrieval
+                |
+                v
+         Gemini API (LLM)
+                |
+                v
+       Contextual AI Response
+                |
+                v
+        Source Citations
+                |
+                v
+           USER
+```
+
+## 🔐 Security Features
+
+- Secure password hashing using BCrypt.
+- JWT-based authentication.
+- Role-based authorization for USER and ADMIN.
+- Protected backend REST API endpoints.
+- Controlled access to application resources.
+
+## 💡 Key Highlights
+
+- Developed a complete full-stack AI-powered application.
+- Integrated Java Spring Boot with a modern React frontend.
+- Implemented a Retrieval-Augmented Generation architecture.
+- Integrated Google Gemini API for intelligent question answering.
+- Implemented semantic search using PostgreSQL and pgvector.
+- Added document-level and page-level source citations.
+- Designed an intelligent fallback mechanism to reduce unsupported AI responses.
+- Implemented secure authentication and role-based access control.
+
+## 🎯 Project Objective
+
+The primary objective of DocuMind AI is to simplify document understanding and information retrieval by combining modern full-stack development with generative AI and semantic search technologies.
+
+It transforms static PDF documents into interactive knowledge sources, allowing users to retrieve relevant information through simple natural language conversations.
+
+---
+
+**Built with Java, Spring Boot, React, Supabase, pgvector and Google Gemini AI.**
